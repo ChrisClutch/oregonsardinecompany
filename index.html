@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pacific Reserve — Business Plan 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1612;
+    --cream: #f5f0e8;
+    --warm: #ede8de;
+    --gold: #b8902a;
+    --gold-light: #d4a843;
+    --ocean: #1d3a4a;
+    --ocean-mid: #2c5060;
+    --salt: #f9f6f0;
+    --muted: #666;
+    --border: rgba(184,144,42,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 17px;
+  }
+
+  /* ── SIDEBAR NAV ── */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 240px;
+    background: var(--ocean);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem 0;
+    overflow-y: auto;
+  }
+
+  .sidebar-brand {
+    padding: 0 1.8rem 2rem;
+    border-bottom: 1px solid rgba(184,144,42,0.2);
+    margin-bottom: 1.5rem;
+  }
+
+  .sidebar-brand-name {
+    font-size: 1.25rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .sidebar-brand-name span { color: var(--gold); }
+
+  .sidebar-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+  }
+
+  .sidebar-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 0 1.8rem;
+    margin-bottom: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .nav-items { list-style: none; }
+  .nav-items a {
+    display: block;
+    padding: 0.45rem 1.8rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: rgba(245,240,232,0.55);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s, background 0.2s;
+    border-left: 2px solid transparent;
+  }
+  .nav-items a:hover,
+  .nav-items a.active {
+    color: var(--cream);
+    background: rgba(255,255,255,0.05);
+    border-left-color: var(--gold);
+  }
+
+  .sidebar-confidential {
+    margin-top: auto;
+    padding: 1.5rem 1.8rem 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.2);
+    line-height: 1.7;
+  }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    margin-left: 240px;
+    min-height: 100vh;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--ocean);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 7rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 80% 80%, rgba(184,144,42,0.1) 0%, transparent 55%),
+      radial-gradient(ellipse at 20% 20%, rgba(255,255,255,0.02) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .cover-watermark {
+    position: absolute;
+    font-size: 22rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.025);
+    letter-spacing: -0.06em;
+    bottom: -3rem;
+    right: -2rem;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .cover-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .cover-eyebrow::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+    display: block;
+  }
+
+  .cover-title {
+    font-size: clamp(3.5rem, 5vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+  }
+  .cover-title em { font-style: italic; color: var(--gold-light); }
+
+  .cover-subtitle {
+    font-size: 1.2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(245,240,232,0.55);
+    margin-bottom: 3.5rem;
+  }
+
+  .cover-divider {
+    width: 100%;
+    max-width: 500px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 2.5rem;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .cover-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .cover-meta-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .cover-meta-value {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(245,240,232,0.75);
+  }
+
+  .cover-badge {
+    position: absolute;
+    top: 3rem; right: 4rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    background: var(--gold);
+    padding: 0.5rem 1.2rem;
+  }
+
+  /* ── SECTION PAGES ── */
+  .section-page {
+    padding: 5rem 7rem;
+    border-bottom: 1px solid rgba(184,144,42,0.15);
+    position: relative;
+  }
+
+  .section-page:nth-child(even) {
+    background: var(--salt);
+  }
+
+  .section-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-num::after {
+    content: '';
+    height: 1px;
+    width: 60px;
+    background: var(--gold);
+    display: block;
+    opacity: 0.5;
+  }
+
+  h1.section-title {
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ocean);
+    margin-bottom: 2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 2px solid var(--gold);
+  }
+  h1.section-title em { font-style: italic; color: var(--gold); }
+
+  h2 {
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--ocean);
+    margin: 2.5rem 0 0.8rem;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gold);
+    margin: 1.8rem 0 0.6rem;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: #333;
+    margin-bottom: 1rem;
+    max-width: 760px;
+  }
+
+  p.lead {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: rgba(26,22,18,0.7);
+    border-left: 3px solid var(--gold);
+    padding-left: 1.5rem;
+    margin: 1.5rem 0 2rem;
+    max-width: 680px;
+  }
+
+  ul.bullet-list {
+    list-style: none;
+    margin: 1rem 0 1.5rem 0;
+    max-width: 760px;
+  }
+  ul.bullet-list li {
+    padding: 0.4rem 0 0.4rem 1.8rem;
+    position: relative;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #333;
+    border-bottom: 1px solid rgba(184,144,42,0.08);
+  }
+  ul.bullet-list li:last-child { border-bottom: none; }
+  ul.bullet-list li::before {
+    content: '·';
+    position: absolute;
+    left: 0.5rem;
+    color: var(--gold);
+    font-size: 1.2rem;
+    line-height: 1.5;
+  }
+
+  /* ── CALLOUT BOX ── */
+  .callout {
+    background: var(--ocean);
+    color: var(--cream);
+    padding: 2.5rem 3rem;
+    margin: 2.5rem 0;
+    border-left: 4px solid var(--gold);
+    max-width: 760px;
+  }
+  .callout p {
+    color: rgba(245,240,232,0.85);
+    max-width: none;
+    margin-bottom: 0;
+  }
+  .callout strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  /* ── PRODUCT CARDS ── */
+  .product-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+  }
+
+  .product-card {
+    border: 1px solid rgba(184,144,42,0.2);
+    padding: 2rem;
+    background: #fff;
+    position: relative;
+  }
+  .product-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+
+  .product-card-name {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--ocean);
+    margin-bottom: 0.3rem;
+  }
+
+  .product-card-price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .product-card p {
+    font-size: 0.88rem;
+    color: #555;
+    margin-bottom: 1rem;
+  }
+
+  .product-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .tag {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    background: rgba(29,58,74,0.07);
+    color: var(--ocean);
+  }
+
+  /* ── FINANCIAL TABLES ── */
+  .fin-table-wrap {
+    margin: 2rem 0;
+    overflow-x: auto;
+  }
+
+  table.fin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+  }
+
+  table.fin-table thead th {
+    background: var(--ocean);
+    color: var(--cream);
+    padding: 0.75rem 1.2rem;
+    text-align: left;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  table.fin-table thead th:not(:first-child) { text-align: right; }
+
+  table.fin-table tbody tr:nth-child(even) { background: #f5f1eb; }
+  table.fin-table tbody tr:nth-child(odd) { background: #fff; }
+  table.fin-table tbody tr:last-child {
+    background: rgba(184,144,42,0.12);
+    font-weight: 600;
+  }
+
+  table.fin-table td {
+    padding: 0.65rem 1.2rem;
+    border-bottom: 1px solid rgba(184,144,42,0.1);
+    color: var(--ink);
+  }
+  table.fin-table td:not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── STAT GRID ── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+  }
+
+  .stat-box {
+    border-top: 2px solid var(--gold);
+    padding-top: 1rem;
+  }
+
+  .stat-num {
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--ocean);
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── TWO COLUMN ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin: 1.5rem 0;
+  }
+
+  /* ── RISK TABLE ── */
+  .risk-grid { margin: 2rem 0; max-width: 760px; }
+
+  .risk-item {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(184,144,42,0.15);
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .risk-item:last-child { border-bottom: none; }
+
+  .risk-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ocean);
+  }
+
+  .risk-body {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #444;
+  }
+
+  /* ── INGREDIENT LIST ── */
+  .ingredient-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 4rem;
+    margin: 2rem 0;
+  }
+
+  .ingredient-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: start;
+  }
+
+  .ingredient-num {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--gold);
+    flex-shrink: 0;
+    width: 1.8rem;
+    text-align: right;
+    padding-top: 0.15rem;
+  }
+
+  .ingredient-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--ocean);
+    margin-bottom: 0.2rem;
+  }
+
+  .ingredient-source {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .ingredient-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #555;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { margin: 2rem 0; max-width: 760px; }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 2rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(184,144,42,0.1);
+    align-items: start;
+  }
+  .timeline-item:last-child { border-bottom: none; }
+
+  .timeline-period {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-top: 0.2rem;
+  }
+
+  .timeline-text {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #444;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    background: var(--ocean);
+    padding: 6rem 7rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 80%, rgba(184,144,42,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .closing-title {
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .closing-title em { font-style: italic; color: var(--gold-light); }
+
+  .closing-body {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(245,240,232,0.6);
+    max-width: 620px;
+    margin: 0 auto 3rem;
+    line-height: 1.85;
+    position: relative;
+  }
+
+  .closing-sig {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    position: relative;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .sidebar { display: none; }
+    main { margin-left: 0; }
+    .section-page { page-break-before: always; }
+    .cover { page-break-after: always; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    main { margin-left: 0; }
+    .cover { padding: 4rem 2.5rem; }
+    .section-page { padding: 4rem 2.5rem; }
+    .product-cards { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    .ingredient-grid { grid-template-columns: 1fr; }
+    .risk-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .timeline-item { grid-template-columns: 1fr; gap: 0.3rem; }
+    .closing { padding: 4rem 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR NAV -->
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <span class="sidebar-brand-name">Pacific <span>Reserve</span></span>
+    <span class="sidebar-sub">Business Plan · 2024</span>
+  </div>
+
+  <div class="sidebar-label">Contents</div>
+  <ul class="nav-items">
+    <li><a href="#cover">Cover</a></li>
+    <li><a href="#s1">1. Executive Summary</a></li>
+    <li><a href="#s2">2. Company Overview</a></li>
+    <li><a href="#s3">3. Product Line</a></li>
+    <li><a href="#s4">4. Market Analysis</a></li>
+    <li><a href="#s5">5. Sourcing & Supply Chain</a></li>
+    <li><a href="#s6">6. Operations & Production</a></li>
+    <li><a href="#s7">7. Sales & Marketing</a></li>
+    <li><a href="#s8">8. Financial Projections</a></li>
+    <li><a href="#s9">9. Team & Advisors</a></li>
+    <li><a href="#s10">10. Risk Analysis</a></li>
+    <li><a href="#s11">11. Strategic Fit</a></li>
+    <li><a href="#s12">12. Next Steps</a></li>
+  </ul>
+
+  <div class="sidebar-confidential">
+    Confidential &amp; Proprietary<br>
+    Pacific Reserve LLC<br>
+    Salem, Oregon · 2024
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <!-- COVER -->
+  <section class="cover" id="cover">
+    <div class="cover-watermark">PR</div>
+    <div class="cover-badge">Confidential</div>
+    <div class="cover-eyebrow">Business Plan</div>
+    <h1 class="cover-title">Pacific<br><em>Reserve</em></h1>
+    <p class="cover-subtitle">Wild-Caught Northwest Sardines · Estate Olive Oil · Baja Gold Salt · Packed in Glass</p>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Entity</span>
+        <span class="cover-meta-value">Pacific Reserve LLC</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Headquarters</span>
+        <span class="cover-meta-value">Salem, Oregon</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Prepared</span>
+        <span class="cover-meta-value">2024</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Capital Required</span>
+        <span class="cover-meta-value">$399,000</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Year 3 Revenue Target</span>
+        <span class="cover-meta-value">$2,805,000</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. EXECUTIVE SUMMARY -->
+  <section class="section-page" id="s1">
+    <div class="section-num">Section 01</div>
+    <h1 class="section-title">Executive Summary</h1>
+
+    <p class="lead">Pacific Reserve is a premium artisan sardine brand built around a simple, uncompromising thesis: the world's finest canned seafood should use wild Pacific Northwest sardines, single-estate extra virgin olive oil, and Baja Gold sea salt — packed in BPA-free glass jars with no shortcuts, no fillers, and no compromises.</p>
+
+    <p>The global premium tinned fish market has undergone a cultural transformation. Driven by social media, chef culture, fine dining's embrace of the pantry staple, and consumer demand for clean, traceable ingredients, the category has exploded. Brands like Conservas de Cambados, Ramon Peña, and Fishwife have proven that $15–$45 retail price points are not only acceptable but aspirational for quality seafood. Pacific Reserve targets the top tier of this market with a Pacific Northwest identity, superior sourcing, and glass-jar packaging that no domestic competitor currently offers at scale.</p>
+
+    <h3>The Opportunity</h3>
+    <ul class="bullet-list">
+      <li>US premium tinned fish market growing at 12–18% CAGR (2022–2026)</li>
+      <li>No domestic brand currently offers glass-jar sardines with estate EVOO at national scale</li>
+      <li>Pacific NW cold-water sardines are objectively superior in omega-3 content and flavor profile</li>
+      <li>Glass packaging commands 40–60% price premium vs. canned while eliminating BPA concerns entirely</li>
+      <li>Oregon fishing community provides authentic provenance narrative with direct sourcing opportunity</li>
+    </ul>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <span class="stat-num">$399K</span>
+        <span class="stat-label">Initial Capital Required</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">$423K</span>
+        <span class="stat-label">Year 1 Revenue Target</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">Month 18</span>
+        <span class="stat-label">Projected Break-Even</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">$2.8M</span>
+        <span class="stat-label">Year 3 Revenue Target</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>The core insight:</strong> The global conservas renaissance has created a consumer willing to pay $22–$45 for a jar of exceptional tinned seafood. No domestic brand has paired wild Pacific Northwest sardines with estate EVOO in glass packaging. Pacific Reserve fills that gap — permanently.</p>
+    </div>
+  </section>
+
+  <!-- 2. COMPANY -->
+  <section class="section-page" id="s2">
+    <div class="section-num">Section 02</div>
+    <h1 class="section-title">Company Overview</h1>
+
+    <h2>2.1 Mission & Vision</h2>
+    <p><strong>Mission:</strong> To preserve the extraordinary flavor of the wild Pacific in glass — using only ingredients with addresses, sourced from producers who share our obsession with quality.</p>
+    <p><strong>Vision:</strong> To establish Pacific Reserve as the definitive American luxury tinned fish brand — the domestic counterpart to the great Spanish and Portuguese conservas, grown from the waters of our own coast.</p>
+
+    <h2>2.2 Brand Identity</h2>
+    <p>Pacific Reserve is positioned as a luxury pantry staple — elevated without being pretentious, rooted in place, and obsessed with ingredient quality. The brand aesthetic draws from Northwestern maritime heritage: restrained, honest, craft-focused. The name signals both geographic origin and the concept of preservation — wild things kept at their finest.</p>
+    <ul class="bullet-list">
+      <li><strong>Colors:</strong> Deep ocean navy, Andalusian gold, parchment cream</li>
+      <li><strong>Typography:</strong> Serif-led, editorial, unhurried — conveying permanence and craft</li>
+      <li><strong>Packaging:</strong> Wide-mouth glass jar with metal lid, paper label on raw linen stock, minimal gold foil detail</li>
+      <li><strong>Brand Voice:</strong> Knowledgeable without being academic. Specific without being clinical. Confident without being loud.</li>
+    </ul>
+
+    <h2>2.3 Legal Structure & Location</h2>
+    <p>Pacific Reserve LLC — Oregon limited liability company. Headquarters: Salem, Oregon. Production facility: Newport or Tillamook, OR (contracted co-packer Year 1; owned/leased Year 3+). The brand will leverage existing Clutch Industries commercial real estate relationships for storage, distribution staging, and office infrastructure.</p>
+  </section>
+
+  <!-- 3. PRODUCT LINE -->
+  <section class="section-page" id="s3">
+    <div class="section-num">Section 03</div>
+    <h1 class="section-title">Product Line</h1>
+
+    <h2>3.1 Core SKUs — The Reserve Line</h2>
+    <div class="product-cards">
+      <div class="product-card">
+        <div class="product-card-name">The Pure</div>
+        <span class="product-card-price">$22 retail · $12.50 COGS</span>
+        <p>Wild Pacific NW sardines, single-estate Andalusian EVOO, Baja Gold sea salt. The foundational expression. Demonstrates the quality of the fish and oil without distraction. For purists who want to taste the Pacific as it is.</p>
+        <div class="product-card-tags">
+          <span class="tag">Wild Sardines</span>
+          <span class="tag">Estate EVOO</span>
+          <span class="tag">Baja Gold Salt</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-name">The Caper</div>
+        <span class="product-card-price">$26 retail · $14.20 COGS</span>
+        <p>Wild sardines, estate EVOO, Baja Gold salt, organic Pantelleria salt-packed capers, organic lemon zest, fresh thyme. Briny, bright, bistro-forward. A jar that opens like a French bistro in the middle of the week.</p>
+        <div class="product-card-tags">
+          <span class="tag">Wild Sardines</span>
+          <span class="tag">Pantelleria Capers</span>
+          <span class="tag">Organic Lemon Zest</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-name">The Olive</div>
+        <span class="product-card-price">$28 retail · $15.80 COGS</span>
+        <p>Wild sardines, estate EVOO, Baja Gold salt, whole Castelvetrano olives, organic roasted garlic, chili de árbol. Rich, Mediterranean, deeply savory. Our highest projected volume SKU — and the best sardine introduction for skeptics.</p>
+        <div class="product-card-tags">
+          <span class="tag">Wild Sardines</span>
+          <span class="tag">Castelvetrano Olives</span>
+          <span class="tag">Organic Garlic</span>
+        </div>
+      </div>
+    </div>
+
+    <h2>3.2 Seasonal & Limited Releases</h2>
+    <ul class="bullet-list">
+      <li><strong>The Smoked (Year 2):</strong> Cold-smoked over Oregon alder, packed in EVOO. Holiday seasonal release.</li>
+      <li><strong>The Fermented Pepper (Year 2):</strong> Basque-style piquillo peppers, organic. Summer limited run.</li>
+      <li><strong>The Reserve Collector's Set (Year 1):</strong> All three expressions in a gift box, $78 retail. Q4 focus.</li>
+      <li><strong>Named Catch Series (Year 2+):</strong> Single-day, named-boat lots — like vintage wine. Collector premium pricing $45–$65/jar.</li>
+    </ul>
+
+    <h2>3.3 Packaging Philosophy</h2>
+    <p>Every element of packaging is a statement of intent. Wide-mouth glass jars (16oz and 8oz) with food-grade metal lids. No BPA. No epoxy resin liner. No plastic of any kind touching the product. The glass allows visual inspection — consumers can see the quality before they open. Labels on raw linen-textured paper stock with minimal gold foil. Each jar includes a hand-stamped catch date card inside the lid.</p>
+  </section>
+
+  <!-- 4. MARKET -->
+  <section class="section-page" id="s4">
+    <div class="section-num">Section 04</div>
+    <h1 class="section-title">Market Analysis</h1>
+
+    <h2>4.1 Market Size & Growth</h2>
+    <p>The global canned/tinned fish market reached $32B in 2023. The premium segment — defined as products retailing at $8+ per unit — is growing at an estimated 14–18% annually in the US, driven by:</p>
+    <ul class="bullet-list">
+      <li>The 'tinned fish bar' trend accelerating nationally since 2021</li>
+      <li>Influencer and chef culture embracing conservas as pantry luxury</li>
+      <li>Post-pandemic consumer focus on shelf-stable, high-quality pantry staples</li>
+      <li>Omega-3 and clean protein demand from health-conscious consumers</li>
+      <li>Gen X and Millennial consumers willing to pay premium for provenance and transparency</li>
+    </ul>
+
+    <h2>4.2 Competitive Landscape</h2>
+    <div class="two-col">
+      <div>
+        <h3>European Imports (Benchmark)</h3>
+        <p>Ramon Peña (Spain), Conservas de Cambados, José Gourmet (Portugal), Patagonia Provisions. Retail $12–$65+. Strong cachet, but Atlantic/European product, tin packaging, limited US distribution. These establish the ceiling for pricing and aspiration.</p>
+
+        <h3>US Premium (Direct Competition)</h3>
+        <p>Fishwife (salmon, trout — no sardines in glass), Snobs of the Sea, American Tuna. Retail $8–$22. Tinned, not glass. Oregon/Pacific sourcing in some cases. These are the closest competitors but none match the glass-jar, estate-EVOO, Baja Gold positioning.</p>
+      </div>
+      <div>
+        <h3>Mass Market (Not Competition)</h3>
+        <p>King Oscar, Wild Planet, Crown Prince. Retail $3–$7. Different consumer entirely. Pacific Reserve does not compete here and should never be positioned against this segment.</p>
+
+        <h3>Competitive Advantages</h3>
+        <ul class="bullet-list">
+          <li>Only domestic brand in glass jars with estate EVOO</li>
+          <li>Baja Gold salt is unique in the entire category</li>
+          <li>Oregon coast story is authentic and photogenic</li>
+          <li>Glass = no BPA, growing consumer anxiety in the category</li>
+          <li>Small-batch allows premium pricing without volume pressure</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SOURCING -->
+  <section class="section-page" id="s5">
+    <div class="section-num">Section 05</div>
+    <h1 class="section-title">Sourcing & Supply Chain</h1>
+
+    <div class="ingredient-grid">
+      <div class="ingredient-item">
+        <span class="ingredient-num">I.</span>
+        <div>
+          <div class="ingredient-name">Pacific NW Sardines</div>
+          <span class="ingredient-source">Oregon Coast · Wild-Caught · Day Boat</span>
+          <p class="ingredient-desc">Sardinops sagax from the cold, nutrient-dense upwelling currents off the Oregon coast. Higher omega-3 content than warm-water Atlantic sardines, cleaner flavor, firmer texture. Sourced from 2–3 day-boat operators out of Newport, OR.</p>
+        </div>
+      </div>
+      <div class="ingredient-item">
+        <span class="ingredient-num">II.</span>
+        <div>
+          <div class="ingredient-name">Single-Estate EVOO</div>
+          <span class="ingredient-source">Andalusia, Spain · Cold First Press · &lt;0.4% Acidity</span>
+          <p class="ingredient-desc">Pressed from Picual and Arbequina olives at a single certified family estate in Jaén Province. Benchmark: The Governor (Núñez de Prado). Grassy, peppery, fruit-forward. Not background — foreground.</p>
+        </div>
+      </div>
+      <div class="ingredient-item">
+        <span class="ingredient-num">III.</span>
+        <div>
+          <div class="ingredient-name">Baja Gold Sea Salt</div>
+          <span class="ingredient-source">Sea of Cortez · Mineral-Rich · 84+ Trace Minerals</span>
+          <p class="ingredient-desc">Harvested from pristine tidal flats in the Sea of Cortez by small family operations. Retains full mineral profile — magnesium, potassium, calcium. Rounder, less aggressive saltiness than processed sea salt. Amplifies umami in preserved seafood.</p>
+        </div>
+      </div>
+      <div class="ingredient-item">
+        <span class="ingredient-num">IV.</span>
+        <div>
+          <div class="ingredient-name">Organic Pantelleria Capers</div>
+          <span class="ingredient-source">Pantelleria Island, Sicily · Organic · Salt-Packed</span>
+          <p class="ingredient-desc">The world's finest capers, grown on a volcanic island off Sicily, cured in sea salt rather than vinegar brine. Floral, complex — nothing like grocery-store capers. Sourced through specialty Italian importers (Gustiamo, Buon Italia).</p>
+        </div>
+      </div>
+      <div class="ingredient-item">
+        <span class="ingredient-num">V.</span>
+        <div>
+          <div class="ingredient-name">Castelvetrano Olives</div>
+          <span class="ingredient-source">Sicily · Organic · Naturally Green</span>
+          <p class="ingredient-desc">Buttery, low-bitterness, almost sweet. The olive that converts olive skeptics. Pitted and packed whole alongside the sardines, absorbing EVOO over weeks of resting.</p>
+        </div>
+      </div>
+      <div class="ingredient-item">
+        <span class="ingredient-num">VI.</span>
+        <div>
+          <div class="ingredient-name">Glass Jar + Metal Lid</div>
+          <span class="ingredient-source">BPA-Free · No Plastic Lining · Food-Grade Metal</span>
+          <p class="ingredient-desc">Every sardine brand using steel cans lines them with BPA or epoxy resin. We don't. Wide-mouth glass jars preserve flavor, allow visual inspection, and eliminate chemical leaching into the EVOO over time. The container is not incidental.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. OPERATIONS -->
+  <section class="section-page" id="s6">
+    <div class="section-num">Section 06</div>
+    <h1 class="section-title">Operations & Production</h1>
+
+    <h2>6.1 Year 1 — Contract Manufacturing</h2>
+    <p>Year 1 production will be contracted to an FDA-registered seafood co-packer in Oregon or Washington state. Facilities in Newport (Pacific Seafood Group), Astoria, and Bellingham, WA are candidates. Co-packer model reduces capital requirements and allows quality validation before investing in owned equipment.</p>
+    <ul class="bullet-list">
+      <li>Minimum viable batch: 500 jars per run</li>
+      <li>Target Year 1 production: 18,000 jars across 3 SKUs</li>
+      <li>Seasonal production window: 2–3 runs between June–October</li>
+      <li>Off-season: Smoked or specialty runs using frozen-at-sea source</li>
+    </ul>
+
+    <h2>6.2 Quality Control Protocol</h2>
+    <ul class="bullet-list">
+      <li>Fish inspection: Minimum 3 visual/tactile inspection points per batch</li>
+      <li>Oil testing: Each EVOO lot tested for acidity and peroxide value on receipt</li>
+      <li>Salt verification: Mineral content documentation from Baja Gold supplier</li>
+      <li>Pack density: Minimum fish-to-jar ratio by weight, inspected per batch</li>
+      <li>Resting period: Minimum 6 weeks post-pack before release</li>
+      <li>Lot coding: Each jar carries a 6-digit catch date + batch code</li>
+    </ul>
+
+    <h2>6.3 Year 3+ — Owned Facility</h2>
+    <p>At $2M+ annual revenue, evaluate acquisition or long-term lease of small seafood processing space on the Oregon coast. Clutch Industries' commercial real estate experience and capital access provides a meaningful advantage here — the transition from contract to owned production de-risks supply chain and expands margins by 8–12 points.</p>
+  </section>
+
+  <!-- 7. MARKETING -->
+  <section class="section-page" id="s7">
+    <div class="section-num">Section 07</div>
+    <h1 class="section-title">Sales Strategy & Marketing</h1>
+
+    <h2>7.1 Sales Channels</h2>
+
+    <h3>Channel 1 — Direct-to-Consumer (DTC)</h3>
+    <p>DTC is the highest-margin channel (70–75% gross margin vs. 38–45% wholesale) and the most important for brand building. Year 1 target: 60% of revenue from DTC. Email list building begins at launch with founding member waitlist. Subscription offering (quarterly 'Reserve Shipment') launches Month 3.</p>
+
+    <h3>Channel 2 — Specialty Retail</h3>
+    <p>Target accounts: New Seasons Market (Portland), Market of Choice (Eugene/Bend), Central Market (national), Eataly. Direct sales Year 1. Food broker relationships Year 2. Target 40–60 doors by end of Year 2.</p>
+
+    <h3>Channel 3 — Restaurant & Hospitality</h3>
+    <p>Fine dining and wine bars are the cultural engine for premium tinned fish. Target 15–20 chef accounts in Portland, Seattle, and San Francisco Year 1. Chef placements generate press, photography, and credibility at lower margins but high marketing value.</p>
+
+    <h3>Channel 4 — Gift & Corporate</h3>
+    <p>The Collector's Set ($78) and custom corporate gift programs (minimum 24 units). Target: real estate developers, law firms, food-focused corporate gifting. The Salem business network provides immediate warm outreach opportunities.</p>
+
+    <h2>7.2 Digital Marketing</h2>
+    <div class="two-col">
+      <div>
+        <h3>Instagram / TikTok</h3>
+        <p>Visual-first content: jar beauty shots, fisherman at dawn, EVOO pour, olive harvest, charcuterie styling. $500–$2,000/month micro-influencer budget. The glass jar showing layered contents is a natural hero image.</p>
+
+        <h3>Email / Substack</h3>
+        <p>Founding member newsletter: sourcing stories, catch updates, recipe development, production diary. High open rates in premium food. Builds community and drives DTC repeat purchase.</p>
+      </div>
+      <div>
+        <h3>Press & Media</h3>
+        <p>Target: Bon Appétit, Food & Wine, Saveur, Eater Portland, Oregon Live. Press kit leads with the glass jar story (no domestic competitor) and Baja Gold differentiation. One placement in Bon Appétit drives more DTC revenue than 6 months of paid social.</p>
+
+        <h3>SEO Content</h3>
+        <p>'Best sardines in glass jars' and 'BPA-free canned sardines' are high-intent search terms with manageable competition. Long-form content on sourcing, omega-3s, and EVOO quality drives organic acquisition at near-zero marginal cost.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FINANCIALS -->
+  <section class="section-page" id="s8">
+    <div class="section-num">Section 08</div>
+    <h1 class="section-title">Financial Projections</h1>
+
+    <h2>8.1 Startup Costs</h2>
+    <div class="fin-table-wrap">
+      <table class="fin-table">
+        <thead>
+          <tr><th>Item</th><th>Cost</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Product development & recipe testing</td><td>$12,000</td></tr>
+          <tr><td>Year 1 initial inventory (18,000 jars)</td><td>$225,000</td></tr>
+          <tr><td>Glass jar + lid tooling/sourcing</td><td>$18,000</td></tr>
+          <tr><td>Label design & printing (Year 1)</td><td>$8,500</td></tr>
+          <tr><td>Website + DTC platform</td><td>$12,000</td></tr>
+          <tr><td>Brand identity + photography</td><td>$18,000</td></tr>
+          <tr><td>FDA registration & compliance</td><td>$6,500</td></tr>
+          <tr><td>Cold storage (Year 1)</td><td>$14,000</td></tr>
+          <tr><td>Marketing & PR (Year 1 launch)</td><td>$35,000</td></tr>
+          <tr><td>Legal, LLC, IP filings</td><td>$8,000</td></tr>
+          <tr><td>Working capital reserve</td><td>$42,000</td></tr>
+          <tr><td><strong>Total Startup Capital Required</strong></td><td><strong>$399,000</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>8.2 Revenue Projections</h2>
+    <div class="fin-table-wrap">
+      <table class="fin-table">
+        <thead>
+          <tr><th>Metric</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Jars Sold</td><td>18,000</td><td>45,000</td><td>110,000</td></tr>
+          <tr><td>Avg. Selling Price</td><td>$23.50</td><td>$24.80</td><td>$25.50</td></tr>
+          <tr><td>Gross Revenue</td><td>$423,000</td><td>$1,116,000</td><td>$2,805,000</td></tr>
+          <tr><td>COGS (avg $13.50/jar)</td><td>($243,000)</td><td>($603,000)</td><td>($1,485,000)</td></tr>
+          <tr><td>Gross Profit</td><td>$180,000</td><td>$513,000</td><td>$1,320,000</td></tr>
+          <tr><td>Gross Margin %</td><td>42.6%</td><td>46.0%</td><td>47.0%</td></tr>
+          <tr><td>Operating Expenses</td><td>($280,000)</td><td>($380,000)</td><td>($650,000)</td></tr>
+          <tr><td><strong>EBITDA</strong></td><td><strong>($100,000)</strong></td><td><strong>$133,000</strong></td><td><strong>$670,000</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-style:italic; color:#777; font-size:0.9rem;">Note: Year 1 EBITDA loss is expected and budgeted. Break-even occurs in Year 2, Month 4 (projected). Year 3 EBITDA margins expand as DTC percentage grows and co-packer volume discounts apply.</p>
+
+    <h2>8.3 Unit Economics</h2>
+    <div class="fin-table-wrap">
+      <table class="fin-table">
+        <thead>
+          <tr><th>Metric</th><th>DTC (Direct)</th><th>Retail (Wholesale)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Average retail price</td><td>$25.00</td><td>$25.00</td></tr>
+          <tr><td>Revenue to Pacific Reserve</td><td>$25.00</td><td>$12.50</td></tr>
+          <tr><td>COGS (fully-loaded)</td><td>$13.50</td><td>$13.50</td></tr>
+          <tr><td>Gross profit per jar</td><td>$11.50</td><td>($1.00)</td></tr>
+          <tr><td>Less: shipping/fulfillment</td><td>($4.50)</td><td>—</td></tr>
+          <tr><td>Less: payment processing</td><td>($0.75)</td><td>—</td></tr>
+          <tr><td><strong>Contribution margin</strong></td><td><strong>$6.25</strong></td><td><strong>Strategic (brand value)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-style:italic; color:#777; font-size:0.9rem;">Retail wholesale margin at standard 50% keystone is nominally negative at Year 1 COGS. This normalizes by Year 2 as volume drives COGS to ~$11.50. Retail placement is treated as paid marketing in Year 1.</p>
+  </section>
+
+  <!-- 9. TEAM -->
+  <section class="section-page" id="s9">
+    <div class="section-num">Section 09</div>
+    <h1 class="section-title">Team & Advisors</h1>
+
+    <h2>9.1 Founding Team</h2>
+    <p>The founder brings background in commercial real estate development and entrepreneurship across multiple operating entities (Clutch Industries, NWR Inc., Clutch Property Management). Deep Oregon business network, capital access, and operational experience scaling businesses across the Willamette Valley.</p>
+
+    <h3>Key Hires — Year 1</h3>
+    <ul class="bullet-list">
+      <li><strong>Head of Production / Quality (Part-time → Full-time Year 2):</strong> Seafood processing background, FDA compliance experience. Oregon coast network preferred.</li>
+      <li><strong>Brand & Digital Marketing Manager (Contracted Year 1):</strong> Food CPG experience, Instagram/DTC native, capable of executing photography and copy.</li>
+      <li><strong>Sales Representative — Pacific NW (1099 Year 1):</strong> Specialty food broker relationships in Portland, Seattle, Eugene.</li>
+    </ul>
+
+    <h2>9.2 Advisory Board</h2>
+    <ul class="bullet-list">
+      <li>Oregon commercial fisherman representative — sourcing credibility and community connection</li>
+      <li>Spanish/Portuguese EVOO importer — supply chain and quality benchmarking</li>
+      <li>Fine dining chef (Portland or Seattle) — credibility, press access, recipe development</li>
+      <li>CPG / food brand attorney — FDA compliance, labeling law, IP protection</li>
+    </ul>
+  </section>
+
+  <!-- 10. RISK -->
+  <section class="section-page" id="s10">
+    <div class="section-num">Section 10</div>
+    <h1 class="section-title">Risk Analysis & Mitigation</h1>
+
+    <div class="risk-grid">
+      <div class="risk-item">
+        <div class="risk-label">Sardine Supply Seasonality</div>
+        <div class="risk-body">Pacific sardine populations are subject to ocean temperature cycles and regulatory shifts. <strong>Mitigation:</strong> Source from 2–3 fishing operations across 2 ports. Explore frozen-at-sea backup for off-season SKUs. Maintain 90-day inventory buffer.</div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-label">Glass Freight Costs</div>
+        <div class="risk-body">Glass is heavy. DTC shipping costs for glass jars are meaningfully higher than tinned competitors. <strong>Mitigation:</strong> Bundle encouragement (3-jar minimum at preferred rate), subscription model to smooth volume, West Coast distribution focus Year 1.</div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-label">EVOO Price Volatility</div>
+        <div class="risk-body">2022–2024 saw extraordinary EVOO price spikes driven by European drought. <strong>Mitigation:</strong> Annual forward contract with estate partner. Maintain 6-month EVOO inventory. Secondary estate supplier relationship as backup.</div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-label">FDA Compliance</div>
+        <div class="risk-body">Seafood labeling is heavily regulated (COOL, allergen disclosure, net weight). <strong>Mitigation:</strong> Engage FDA-specialized food attorney before label printing. Use Oregon Department of Agriculture as state compliance resource. FDA registration before first commercial sale.</div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-label">Copycat Risk</div>
+        <div class="risk-body">A successful premium glass-jar sardine will attract imitators. <strong>Mitigation:</strong> Secure trademark on Pacific Reserve and jar trade dress. Build authentic provenance story that cannot be copied — named fishermen, catch dates, estate certificates of origin. First-mover DTC advantage.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. STRATEGIC FIT -->
+  <section class="section-page" id="s11">
+    <div class="section-num">Section 11</div>
+    <h1 class="section-title">Strategic Fit — <em>Clutch Industries Ecosystem</em></h1>
+
+    <p class="lead">Pacific Reserve is a natural extension of the Clutch Industries operating philosophy: identify underserved premium market gaps, apply exceptional sourcing and operational discipline, and build a brand that cannot be replicated by large players who lack the authentic relationships.</p>
+
+    <ul class="bullet-list">
+      <li><strong>Commercial real estate infrastructure:</strong> Clutch Properties can provide warehouse, distribution staging, and administrative space at cost — eliminating a significant Year 1 overhead line item.</li>
+      <li><strong>Oregon business network:</strong> Direct relationships with Salem Chamber, Businesses for Community, and downtown Salem partners provide immediate B2B gift program customers.</li>
+      <li><strong>A Place for Vets alignment:</strong> Pacific Reserve can establish a "Reserve for Veterans" giving program — a percentage of each sale donated to A Place for Vets — creating a mission story that differentiates and drives press coverage.</li>
+      <li><strong>NWR Inc. operational overlap:</strong> Fulfillment, logistics, and e-commerce infrastructure can be shared across entities.</li>
+      <li><strong>Long-term food brand portfolio:</strong> Pacific Reserve establishes the infrastructure, brand methodology, and DTC channel for potential future food brands (smoked salmon, oysters, Oregon hazelnuts) under a luxury NW pantry portfolio.</li>
+    </ul>
+
+    <div class="callout">
+      <p><strong>"Reserve for Veterans" Program:</strong> 5% of every Pacific Reserve sale donated to A Place for Vets. Printed on every label. Drives earned media, differentiates from all competitors, and ties premium pantry purchasing directly to veteran support — a story that writes itself in press pitches and social content.</p>
+    </div>
+  </section>
+
+  <!-- 12. NEXT STEPS -->
+  <section class="section-page" id="s12">
+    <div class="section-num">Section 12</div>
+    <h1 class="section-title">Next Steps — 90-Day Action Plan</h1>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-period">Week 1–2</div>
+        <div class="timeline-text">Engage Oregon seafood attorney for FDA registration and label compliance review. Begin entity formation for Pacific Reserve LLC.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Week 2–4</div>
+        <div class="timeline-text">Source and sample glass jars (3 size options), finalize jar spec and lid supplier. Contact 3 Oregon co-packers for capability and pricing conversations.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Week 3–6</div>
+        <div class="timeline-text">Commission EVOO samples from 3 Andalusian estate producers. Establish contact with Baja Gold salt distributor for wholesale pricing and volume commitment.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Week 4–8</div>
+        <div class="timeline-text">Develop and photograph 3 core SKU recipes with food stylist. Produce label design and full brand identity. Finalize brand guidelines document.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Week 6–10</div>
+        <div class="timeline-text">Website launch with founding member waitlist. Begin press outreach with embargo on launch story. Build Instagram and email list pre-launch.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Week 8–12</div>
+        <div class="timeline-text">Execute first production run (1,000–2,000 jars) with co-packer. Begin specialty retail outreach in Portland and Eugene. Lock in 3–5 chef partner accounts.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Month 4</div>
+        <div class="timeline-text">First DTC sale to founding members. PR embargo lifts. First press placements publish. Assess founding batch sell-through rate to calibrate Year 1 production plan.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Month 6</div>
+        <div class="timeline-text">Launch subscription program ('Reserve Shipment'). Enter 15–25 specialty retail doors. Q4 Collector's Set available for corporate gift season.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <h2 class="closing-title">The Wild Coast, <em>Preserved.</em></h2>
+    <p class="closing-body">Pacific Reserve is an opportunity to build a nationally significant luxury food brand from the Oregon coast — using some of the finest ingredients in the world, packaged the way they deserve to be, and sold to the people who have been waiting for exactly this.</p>
+    <div class="closing-sig">Pacific Reserve · Salem, Oregon · 2024</div>
+  </div>
+
+</main>
+
+<script>
+  // Active nav highlighting
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-items a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.25 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
